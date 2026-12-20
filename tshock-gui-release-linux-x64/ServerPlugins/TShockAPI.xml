@@ -4488,6 +4488,18 @@
         <member name="P:TShockAPI.Gui.LobbyServerConfig.Dimension">
             <summary>Dimension name for Dimensions proxy SwitchServer (optional).</summary>
         </member>
+        <member name="P:TShockAPI.Gui.LobbyServerConfig.Password">
+            <summary>Server password shown/forwarded when selecting this server.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.LobbyServerConfig.ShowPassword">
+            <summary>Whether {password} / click message reveals the password. Set false to only show "需要密码".</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.LobbyServerConfig.Version">
+            <summary>Optional metadata shown in the menu hint.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.LobbyServerConfig.SwitchMode">
+            <summary>Per-server override: disconnect | dimensions | command.</summary>
+        </member>
         <member name="P:TShockAPI.Gui.LobbyConfig.SwitchMode">
             <summary>SwitchMode: disconnect (default), dimensions (requires Dimensions proxy), command.</summary>
         </member>
