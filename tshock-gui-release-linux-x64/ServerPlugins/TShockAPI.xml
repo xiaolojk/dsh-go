@@ -4485,6 +4485,53 @@
             <param name="permission">The permission</param>
             <returns>True</returns>
         </member>
+        <member name="T:TShockAPI.Gui.FlexibleStringConverter">
+            <summary>Accepts either a JSON string or number for flexible string fields (e.g. Item name or ID).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Slot">
+            <summary>Explicit chest slot (0-39). Leave -1 to auto-assign sequentially.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Item">
+            <summary>Item icon: numeric ID (e.g. 73 or "73") or item name (e.g. "Book", "Diamond").</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Label">
+            <summary>Menu label shown in chat and as tooltip hint.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Permission">
+            <summary>Permission required to see/use this entry (optional).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.AnyPermission">
+            <summary>Any one of these permissions is enough to see/use this entry (optional).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.HideWithoutPermission">
+            <summary>If true, a denied entry is hidden; if false it is shown but refuses to run.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Action">
+            <summary>
+            Action: command, commands, message, messages, open, back, close, builtin, none.
+            </summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Value">
+            <summary>Generic value: command text, message text, target menu id, or builtin name.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Command">
+            <summary>Single command for action=command.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Commands">
+            <summary>Multiple commands for action=commands.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Messages">
+            <summary>Additional message lines for action=message/messages.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.RunAs">
+            <summary>RunAs: player (default) or server (console/superadmin context).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.CloseAfter">
+            <summary>Override close-after behavior. Default true for command/commands, false otherwise.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.MenuEntryConfig.Stack">
+            <summary>When NumberAsStack is false, this is used as the item stack for visual customization.</summary>
+        </member>
         <member name="T:TShockAPI.Gui.GuiConfig">
             <summary>Configuration for the in-game virtual chest GUI (tshock/gui.json).</summary>
         </member>
@@ -4503,11 +4550,20 @@
         <member name="P:TShockAPI.Gui.GuiConfig.InGameMenuTimeoutSeconds">
             <summary>Close inactive in-game menus after this many seconds.</summary>
         </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.DefaultMenu">
+            <summary>Default menu id opened by /gui.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.NumberAsStack">
+            <summary>When true, icon stack count shows the option number (1..40). When false, uses entry.Stack.</summary>
+        </member>
         <member name="P:TShockAPI.Gui.GuiConfig.BindAddress">
             <summary>Web GUI bind address (reserved for the web dashboard).</summary>
         </member>
         <member name="P:TShockAPI.Gui.GuiConfig.Port">
             <summary>Web GUI port (reserved for the web dashboard).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.Menus">
+            <summary>Custom menu definitions. If empty, the built-in main menu is used.</summary>
         </member>
         <member name="T:TShockAPI.Gui.GuiModule">
             <summary>Lifecycle glue for the in-game GUI subsystem.</summary>
