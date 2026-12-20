@@ -4617,6 +4617,18 @@
         <member name="P:TShockAPI.Gui.GuiConfig.Language">
             <summary>Preferred content language for the GUI ("auto", "zh-CN", "en").</summary>
         </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.InGameMenuEnabled">
+            <summary>Enables the in-game interactive menu (/gui or /menu).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.InGameMenuUseChest">
+            <summary>
+            Render the in-game menu as a virtual chest UI (clickable item icons). When false
+            the menu is text-only and selected with "/gui &lt;number&gt;".
+            </summary>
+        </member>
+        <member name="P:TShockAPI.Gui.GuiConfig.InGameMenuTimeoutSeconds">
+            <summary>Automatically closes an in-game menu after this many seconds of inactivity.</summary>
+        </member>
         <member name="P:TShockAPI.Gui.GuiConfig.SetupCompleted">
             <summary>Set to true once the setup token has been consumed.</summary>
         </member>
@@ -4731,6 +4743,16 @@
         <member name="T:TShockAPI.Gui.Http.StaticAssets">
             <summary>Loads the embedded single-page GUI from assembly resources, pre-compresses and caches it.</summary>
         </member>
+        <member name="T:TShockAPI.Gui.InGameMenuManager">
+            <summary>
+            In-game interactive menu accessible with /gui (or /menu).
+            Renders a native Terraria chest UI on vanilla clients (clickable item icons) and also
+            supports text selection via "/gui &lt;number&gt;" as a fallback.
+            </summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.HandleActiveChestPacket(TShockAPI.TSPlayer,System.Int16)">
+            <summary>Called from TShock's HandleChestActive for client -> server packet 33.</summary>
+        </member>
         <member name="T:TShockAPI.Gui.AuditLog">
             <summary>Records mutating GUI operations in memory and in tshock/gui-audit.log.</summary>
         </member>
@@ -4742,6 +4764,9 @@
         </member>
         <member name="T:TShockAPI.Gui.PerformanceMonitor">
             <summary>Collects tick, process, GC, HTTP and queue metrics with near-zero overhead on the game thread.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.PerformanceMonitor.CurrentTps">
+            <summary>Most recent measured ticks-per-second value.</summary>
         </member>
         <member name="T:TShockAPI.Gui.BoundedLog`1">
             <summary>Thread-safe bounded ring buffer.</summary>
