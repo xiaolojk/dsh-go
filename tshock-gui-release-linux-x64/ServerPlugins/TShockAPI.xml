@@ -4498,19 +4498,87 @@
             <summary>Optional metadata shown in the menu hint.</summary>
         </member>
         <member name="P:TShockAPI.Gui.LobbyServerConfig.SwitchMode">
-            <summary>Per-server override: disconnect | dimensions | command.</summary>
+            <summary>Per-server override: disconnect | dimensions | command (or a plugin-registered switch mode).</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.LobbyServerConfig.Tag">
+            <summary>Arbitrary plugin data attached to this server entry (not serialized).</summary>
         </member>
         <member name="P:TShockAPI.Gui.LobbyConfig.SwitchMode">
             <summary>SwitchMode: disconnect (default), dimensions (requires Dimensions proxy), command.</summary>
         </member>
+        <member name="T:TShockAPI.Gui.VirtualChestItem">
+            <summary>One item/button in a plugin-defined virtual chest GUI.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.VirtualChestItem.Slot">
+            <summary>Explicit slot (0-39); -1 for automatic sequential placement.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.VirtualChestItem.ItemType">
+            <summary>Item type ID used as the icon. When 0, <see cref="P:TShockAPI.Gui.VirtualChestItem.Item"/> is resolved instead.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.VirtualChestItem.Item">
+            <summary>Optional item icon spec (name or numeric ID string) used when ItemType is 0.</summary>
+        </member>
+        <member name="T:TShockAPI.Gui.MenuSelectionContext">
+            <summary>Context passed to plugin-registered custom menu actions.</summary>
+        </member>
         <member name="T:TShockAPI.Gui.InGameMenuManager">
+            <summary>
+            Public extension API for TShock plugins: register custom menu actions, built-in pages,
+            dynamic menu providers, lobby providers, custom lobby switch modes, event handlers and
+            low-level virtual chest GUIs.
+            </summary>
             <summary>
             In-game GUI rendered as a temporary virtual chest. Supports configurable menus, built-in
             management pages and a lobby mode listing other servers.
             </summary>
         </member>
+        <member name="E:TShockAPI.Gui.InGameMenuManager.MenuOpened">
+            <summary>Raised after a menu (virtual chest or text) is opened for a player.</summary>
+        </member>
+        <member name="E:TShockAPI.Gui.InGameMenuManager.MenuClosed">
+            <summary>Raised after a menu is closed for a player.</summary>
+        </member>
+        <member name="E:TShockAPI.Gui.InGameMenuManager.EntrySelected">
+            <summary>Raised before a menu entry's action is executed.</summary>
+        </member>
+        <member name="E:TShockAPI.Gui.InGameMenuManager.EntryActivated">
+            <summary>Raised after a menu entry's action is executed.</summary>
+        </member>
+        <member name="E:TShockAPI.Gui.InGameMenuManager.LobbyServerSelected">
+            <summary>Raised when a lobby server entry is clicked, before the switch mode runs.</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.RegisterAction(System.String,System.Action{TShockAPI.Gui.MenuSelectionContext},System.Boolean)">
+            <summary>Registers a custom menu action usable via config "Action": "yourAction".</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.RegisterBuiltin(System.String,System.Action{TShockAPI.TSPlayer,TShockAPI.Gui.InGameMenuPage})">
+            <summary>Registers a custom builtin page usable via config "Action": "builtin", "Value": "yourName".</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.RegisterMenuProvider(System.String,System.Func{TShockAPI.TSPlayer,TShockAPI.Gui.InGameMenuPage})">
+            <summary>Registers a dynamic menu provider by id (opened via /gui &lt;id&gt; or Action=open).</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.RegisterLobbySwitchMode(System.String,System.Action{TShockAPI.TSPlayer,TShockAPI.Gui.LobbyServerConfig})">
+            <summary>Registers a custom lobby switch mode (config "SwitchMode": "yourMode").</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.RegisterLobbyProvider(System.Func{TShockAPI.TSPlayer,System.Collections.Generic.IEnumerable{TShockAPI.Gui.LobbyServerConfig}})">
+            <summary>Registers a dynamic lobby server provider (called each time the lobby menu is built).</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.GetConfig">
+            <summary>Returns the current GUI configuration (may be updated by /gui reload).</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.ReloadConfig">
+            <summary>Reloads tshock/gui.json and clears icon resolution cache.</summary>
+        </member>
+        <member name="M:TShockAPI.Gui.InGameMenuManager.OpenVirtualChest(TShockAPI.TSPlayer,System.String,System.Collections.Generic.IEnumerable{TShockAPI.Gui.VirtualChestItem},System.Action{TShockAPI.TSPlayer,TShockAPI.Gui.VirtualChestItem},System.Boolean)">
+            <summary>
+            Opens a low-level virtual chest GUI with arbitrary items. Clicking an item calls
+            <paramref name="onSelect"/> with that item. The chest is never saved in the world.
+            </summary>
+        </member>
         <member name="M:TShockAPI.Gui.InGameMenuManager.BuildDimensionsSwitchPacket(TShockAPI.Gui.LobbyServerConfig)">
             <summary>Builds the Dimensions DimensionsUpdate (packet 67) switch packet.</summary>
+        </member>
+        <member name="P:TShockAPI.Gui.InGameMenuPage.UseNumberAsStack">
+            <summary>Optional per-page override of GuiConfig.NumberAsStack.</summary>
         </member>
         <member name="M:TShockAPI.HandlerList`1.Register(System.EventHandler{`0},TShockAPI.HandlerPriority,System.Boolean)">
             <summary>
